@@ -362,7 +362,7 @@ if (_d && _d.open) {
   _back.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,4,0.72);z-index:99990';
   var _panel = document.createElement('div');
   _panel.className = 'detail';
-  _panel.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99991;box-sizing:border-box;margin:0';
+  _panel.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99991;box-sizing:border-box;margin:0;background:#131b17;color:#e6efe9;border:1px solid #26352c;border-radius:14px;max-width:760px;width:calc(100vw - 40px);max-height:88vh;overflow:auto;padding:26px 28px';
   _panel.innerHTML = _d.innerHTML;
   document.body.appendChild(_back);
   document.body.appendChild(_panel);
