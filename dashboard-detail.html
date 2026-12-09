@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>/* screenshot helper: open the Steakhouse Financial detail on load, same state as clicking its row (hash alone does not open it on first paint) */
-window.addEventListener('load', function () {
-  var row = document.querySelector('tbody tr');
-  if (row) row.click();
-});</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Token Launch Radar: pre-token protocols ranked by peer-anchored implied value</title>
@@ -358,5 +352,8 @@ window.RADAR={"as_of":"2026-11-14","source":"DefiLlama https://api.llama.fi/prot
 })();
 
 </script>
+<script>/* screenshot helper: open the Steakhouse Financial detail right after the app renders, same state as clicking its row */
+var _row = document.querySelector('tbody tr');
+if (_row) _row.click();</script>
 </body>
 </html>
