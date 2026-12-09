@@ -352,15 +352,18 @@ window.RADAR={"as_of":"2026-11-14","source":"DefiLlama https://api.llama.fi/prot
 })();
 
 </script>
-<script>/* probe: report what happened when opening the detail */
+<script>/* probe2: dialog geometry */
 var _row = document.querySelector('tbody tr');
-var _m = document.createElement('div');
-_m.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;background:#ff0000;color:#ffffff;font-size:28px;padding:12px';
-var _msg = 'row=' + !!_row;
-if (_row) { try { _row.click(); _msg += ' clicked'; } catch (e) { _msg += ' clickERR:' + e.message; } }
+if (_row) _row.click();
 var _d = document.querySelector('dialog');
-_msg += ' dialog=' + !!_d + ' open=' + (_d && _d.open) + ' children=' + (_d ? _d.childNodes.length : 0);
-_m.textContent = 'PROBE ' + _msg;
+var _r = _d ? _d.getBoundingClientRect() : null;
+var _cs = _d ? getComputedStyle(_d) : null;
+var _m = document.createElement('div');
+_m.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;background:#ff0000;color:#fff;font-size:22px;padding:10px;max-width:1400px';
+_m.textContent = 'PROBE2 open=' + (_d && _d.open) + ' rect=' + (_r ? [Math.round(_r.x),Math.round(_r.y),Math.round(_r.width),Math.round(_r.height)].join(',') : 'null')
+  + ' display=' + (_cs && _cs.display) + ' vis=' + (_cs && _cs.visibility) + ' pos=' + (_cs && _cs.position)
+  + ' top=' + (_cs && _cs.top) + ' left=' + (_cs && _cs.left) + ' margin=' + (_cs && _cs.margin)
+  + ' vw=' + window.innerWidth + ' vh=' + window.innerHeight + ' scrollY=' + window.scrollY;
 document.body.appendChild(_m);</script>
 </body>
 </html>
