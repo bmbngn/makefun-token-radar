@@ -352,8 +352,21 @@ window.RADAR={"as_of":"2026-11-14","source":"DefiLlama https://api.llama.fi/prot
 })();
 
 </script>
-<script>/* screenshot helper: open the Steakhouse Financial detail right after the app renders, same state as clicking its row */
+<script>/* screenshot helper: the <dialog> top layer is not painted by headless screenshot renderers,
+   so render the same detail content as a plain fixed panel + backdrop for this screenshot view. */
 var _row = document.querySelector('tbody tr');
-if (_row) _row.click();</script>
+if (_row) _row.click();
+var _d = document.querySelector('dialog');
+if (_d && _d.open) {
+  var _back = document.createElement('div');
+  _back.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,4,0.72);z-index:99990';
+  var _panel = document.createElement('div');
+  _panel.className = 'detail';
+  _panel.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99991;box-sizing:border-box;margin:0';
+  _panel.innerHTML = _d.innerHTML;
+  document.body.appendChild(_back);
+  document.body.appendChild(_panel);
+  _d.close();
+}</script>
 </body>
 </html>
