@@ -352,18 +352,16 @@ window.RADAR={"as_of":"2026-11-14","source":"DefiLlama https://api.llama.fi/prot
 })();
 
 </script>
-<script>/* probe2: dialog geometry */
+<script>/* probe3: move dialog to body, then open */
 var _row = document.querySelector('tbody tr');
-if (_row) _row.click();
 var _d = document.querySelector('dialog');
-var _r = _d ? _d.getBoundingClientRect() : null;
-var _cs = _d ? getComputedStyle(_d) : null;
 var _m = document.createElement('div');
 _m.style.cssText = 'position:fixed;top:0;left:0;z-index:999999;background:#ff0000;color:#fff;font-size:22px;padding:10px;max-width:1400px';
-_m.textContent = 'PROBE2 open=' + (_d && _d.open) + ' rect=' + (_r ? [Math.round(_r.x),Math.round(_r.y),Math.round(_r.width),Math.round(_r.height)].join(',') : 'null')
-  + ' display=' + (_cs && _cs.display) + ' vis=' + (_cs && _cs.visibility) + ' pos=' + (_cs && _cs.position)
-  + ' top=' + (_cs && _cs.top) + ' left=' + (_cs && _cs.left) + ' margin=' + (_cs && _cs.margin)
-  + ' vw=' + window.innerWidth + ' vh=' + window.innerHeight + ' scrollY=' + window.scrollY;
-document.body.appendChild(_m);</script>
+if (_d && _d.parentNode !== document.body) { document.body.appendChild(_d); _m.textContent = 'PROBE3 moved-to-body parent=' + _d.parentNode.tagName; }
+else { _m.textContent = 'PROBE3 already-body'; }
+document.body.appendChild(_m);
+if (_row) _row.click();
+var _r = _d ? _d.getBoundingClientRect() : null;
+_m.textContent += ' open=' + (_d && _d.open) + ' rect=' + (_r ? [Math.round(_r.x),Math.round(_r.y),Math.round(_r.width),Math.round(_r.height)].join(',') : 'null');</script>
 </body>
 </html>
